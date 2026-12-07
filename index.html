@@ -478,7 +478,6 @@
       <a sc-camel-on-click="{{ goHome }}" style="cursor:pointer;color:rgba(238,241,246,.85);white-space:nowrap" style-hover="color:#C6A45C">Home</a>
       <a sc-camel-on-click="{{ goAbout }}" style="cursor:pointer;color:rgba(238,241,246,.85);white-space:nowrap" style-hover="color:#C6A45C">About Us</a>
       <a sc-camel-on-click="{{ goFund }}" style="cursor:pointer;color:rgba(238,241,246,.85);white-space:nowrap" style-hover="color:#C6A45C">The Fund</a>
-      <a sc-camel-on-click="{{ goTeam }}" style="cursor:pointer;color:rgba(238,241,246,.85);white-space:nowrap" style-hover="color:#C6A45C">Leadership</a>
       <a sc-camel-on-click="{{ goCareers }}" style="cursor:pointer;color:rgba(238,241,246,.85);white-space:nowrap" style-hover="color:#C6A45C">Careers</a>
       <div style="position:relative;align-self:stretch;display:flex;align-items:center" sc-camel-on-mouse-enter="{{ openResources }}" sc-camel-on-mouse-leave="{{ closeResources }}">
         <a sc-camel-on-click="{{ goAnnouncements }}" style="cursor:pointer;color:rgba(238,241,246,.85);white-space:nowrap;display:flex;align-items:center;gap:6px" style-hover="color:#C6A45C">Resources <span style="font-size:9px;opacity:.7">▼</span></a>
@@ -495,7 +494,6 @@
     <a sc-camel-on-click="{{ goHome }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">Home</a>
     <a sc-camel-on-click="{{ goAbout }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">About Us</a>
     <a sc-camel-on-click="{{ goFund }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">The Fund</a>
-    <a sc-camel-on-click="{{ goTeam }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">Leadership</a>
     <a sc-camel-on-click="{{ goCareers }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">Careers</a>
     <a sc-camel-on-click="{{ goAnnouncements }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">Announcements</a>
     <a sc-camel-on-click="{{ goNewsroom }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">Newsroom</a>
@@ -829,6 +827,25 @@
     </div>
   </div>
 
+  <!-- Leadership (partner profiles; moved here from the old Leadership page) -->
+  <div style="max-width:1240px;margin:0 auto;padding:100px 36px 0">
+    <div style="margin:0 0 48px" data-reveal="">
+      <div style="font-size:12.5px;font-weight:600;letter-spacing:.3em;color:#00338D;text-transform:uppercase;margin-bottom:22px">Leadership</div>
+      <h2 style="font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:42px;line-height:1.2;margin:0">The team behind the fund</h2>
+    </div>
+    <div style="border-top:1px solid rgba(16,24,40,.14)">
+      <sc-for list="{{ team }}" as="p" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:280px 1fr;gap:60px;padding:48px 0;align-items:start;border-bottom:1px solid rgba(16,24,40,.14)" data-reveal="">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:26px;line-height:1.25">{{ p.name }}</div>
+            <div style="font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#00338D">{{ p.role }}</div>
+          </div>
+          <p style="font-size:15.5px;line-height:1.85;color:rgba(16,24,40,.72);margin:0;max-width:760px">{{ p.bio }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
   <!-- Approach phases -->
   <div style="background:#FFFFFF;color:#101828;margin-top:100px">
   <div style="max-width:1240px;margin:0 auto;padding:100px 36px">
@@ -1092,35 +1109,6 @@
                 <div style="display:flex;gap:12px;font-size:14.5px;line-height:1.7;color:rgba(238,241,246,.72)"><span style="color:#C6A45C;flex-shrink:0">—</span><span>{{ b }}</span></div>
               </sc-for>
             </div>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </div>
-</div>
-</sc-if>
-
-<!-- ==================== TEAM ==================== -->
-<sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
-<div data-screen-label="Leadership">
-  <div style="max-width:1240px;margin:0 auto;padding:170px 36px 0px">
-    <div style="font-size:12.5px;font-weight:600;letter-spacing:.3em;color:#00338D;text-transform:uppercase;margin-bottom:18px;animation:lasFadeUp .8s ease both">Leadership</div>
-    <h1 style="font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:clamp(38px,4.4vw,58px);line-height:1.15;margin:0;animation:lasFadeUp .8s ease .15s both">The team behind the fund</h1>
-
-  </div>
-
-  <!-- Profiles -->
-  <div style="background:#FFFFFF;color:#101828">
-    <div style="max-width:1240px;margin:0 auto;padding:100px 36px">
-      <div style="font-size:12.5px;font-weight:600;letter-spacing:.3em;color:#00338D;text-transform:uppercase;margin-bottom:56px" data-reveal="">Profiles</div>
-      <div style="border-top:1px solid rgba(16,24,40,.14)">
-        <sc-for list="{{ team }}" as="p" hint-placeholder-count="4">
-          <div style="display:grid;grid-template-columns:280px 1fr;gap:60px;padding:48px 0;align-items:start;border-bottom:1px solid rgba(16,24,40,.14)" data-reveal="">
-            <div style="display:flex;flex-direction:column;gap:8px">
-              <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:26px;line-height:1.25">{{ p.name }}</div>
-              <div style="font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#00338D">{{ p.role }}</div>
-            </div>
-            <p style="font-size:15.5px;line-height:1.85;color:rgba(16,24,40,.72);margin:0;max-width:760px">{{ p.bio }}</p>
           </div>
         </sc-for>
       </div>
@@ -1914,7 +1902,6 @@
         <div style="display:flex;flex-direction:column;gap:14px;font-size:14px">
           <a sc-camel-on-click="{{ goAbout }}" style="cursor:pointer;color:rgba(238,241,246,.6)" style-hover="color:#C6A45C">About Us</a>
           <a sc-camel-on-click="{{ goFund }}" style="cursor:pointer;color:rgba(238,241,246,.6)" style-hover="color:#C6A45C">The Fund</a>
-          <a sc-camel-on-click="{{ goTeam }}" style="cursor:pointer;color:rgba(238,241,246,.6)" style-hover="color:#C6A45C">Leadership</a>
           <a sc-camel-on-click="{{ goCareers }}" style="cursor:pointer;color:rgba(238,241,246,.6)" style-hover="color:#C6A45C">Careers</a>
         </div>
       </div>
@@ -2301,7 +2288,7 @@ class Component extends DCLogic {
       goHome: () => this.go('home'),
       goAbout: () => this.go('about'),
       goFund: () => this.go('fund'),
-      goTeam: () => this.go('team'),
+      goTeam: () => this.go('about'), // Leadership now lives on the About Us page
       goContact: () => this.go('contact'),
       showPerformance: this.props.showPerformance ?? true,
       heroStats: [
