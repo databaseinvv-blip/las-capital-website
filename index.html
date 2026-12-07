@@ -328,6 +328,26 @@
     .las-foot a{display:inline-flex;align-items:center;min-height:40px}
     .las-foot-legal{margin-top:24px!important}
   }
+
+  /* ===== The Fund on phones: tap-to-open term sheet, folded distribution years, swipeable charts ===== */
+  .las-dh-more,.las-swipe-hint{display:none}
+  @media(max-width:860px){
+    .las-ts-row{gap:0!important;padding-top:0!important;padding-bottom:0!important}
+    .las-ts-label{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:54px}
+    .las-ts-label::after{content:"+";font-family:'Hanken Grotesk',sans-serif;font-weight:400;font-size:22px;color:rgba(238,241,246,.6);flex-shrink:0}
+    .las-ts-row.is-open .las-ts-label::after{content:"−"}
+    .las-ts-body{display:none!important;padding:2px 0 22px}
+    .las-ts-row.is-open .las-ts-body{display:flex!important}
+    .las-dh-year.is-older{display:none}
+    .las-dh-more{cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:46px;margin:0 0 28px;border:1px solid rgba(16,24,40,.18);background:#FFFFFF;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#00338D;text-decoration:none}
+    div.las-kpis{grid-template-columns:1fr 1fr!important}
+    .las-kpis > div{padding:20px 16px!important}
+    .las-kpis > div > span:first-child{font-size:24px!important;white-space:normal!important}
+    .las-swipe-hint{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;color:rgba(16,24,40,.5);margin:-40px 0 16px;text-align:right}
+    div.las-donuts{display:flex!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -22px;padding:0 22px 12px;scrollbar-width:none}
+    .las-donuts::-webkit-scrollbar{display:none}
+    .las-donuts > div{flex:0 0 82%;scroll-snap-align:center;background:transparent;border:1px solid rgba(16,24,40,.14);padding:24px 18px}
+  }
   /* ===== Home hero: story carousel (pure CSS, 3 slides x 7s = 21s loop) =====
      One complete story per slide: its own visual, headline and buttons. Slides stack in one grid cell,
      so the hero is always as tall as the tallest slide. To add a slide, copy a <section class="hx-slide">
@@ -1215,7 +1235,7 @@
 
       <div style="margin-bottom:90px" data-reveal="">
         <h3 style="font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:22px;margin:0 0 30px">Key portfolio metrics</h3>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(16,24,40,.12);border:1px solid rgba(16,24,40,.12)">
+        <div class="las-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(16,24,40,.12);border:1px solid rgba(16,24,40,.12)">
           <sc-for list="{{ keyMetrics }}" as="m" hint-placeholder-count="4">
             <div style="background:#FFFFFF;padding:28px 26px;display:flex;flex-direction:column;gap:8px">
               <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:30px;color:#A9853B;white-space:nowrap">{{ m.value }}</span>
@@ -1225,7 +1245,8 @@
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:44px" data-reveal="">
+      <div class="las-swipe-hint">Swipe to see Asset Class and Vintage →</div>
+      <div class="las-donuts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:44px" data-reveal="">
         <div style="display:flex;flex-direction:column;align-items:center;gap:28px">
           <div style="font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#00338D">Investment Sector</div>
           <div style="position:relative;width:190px;height:190px;border-radius:50%;background:conic-gradient(#2E6FC7 0 149.4deg,#BE8A22 149.4deg 229.3deg,#00968B 229.3deg 295.6deg,#9C5A2C 295.6deg 330.1deg,#6A5AB8 330.1deg 360deg)">
@@ -1287,8 +1308,9 @@
         <!-- Right: timeline -->
         <div class="las-dist-tl">
           <div class="las-dist-track"><div class="las-dist-fill"></div></div>
+          <a class="las-dh-more" sc-camel-on-click="{{ toggleDistYears }}">{{ distMoreLabel }}</a>
           <sc-for list="{{ distYears }}" as="y" hint-placeholder-count="3">
-            <section class="las-dh-year">
+            <section class="las-dh-year {{ y.olderCls }}">
               <div class="las-dist-node las-dh-yearhead">
                 <div class="las-dist-dot las-dh-yeardot"></div>
                 <div class="las-dh-yearlabel">{{ y.year }}</div>
@@ -1347,9 +1369,9 @@
       </div>
       <div style="border-top:1px solid rgba(198,164,92,.35)" data-reveal="">
         <sc-for list="{{ termSheet }}" as="t" hint-placeholder-count="11">
-          <div style="display: grid; grid-template-columns: minmax(180px,240px) 1fr; gap: 44px; padding: 30px 0; border-bottom: 1px solid rgba(238,241,246,.1); align-items: start; padding-top: 10px; padding-bottom: 10px">
-            <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;color:#C6A45C;letter-spacing:.02em;line-height:1.4">{{ t.label }}</div>
-            <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="las-ts-row {{ t.tsCls }}" style="display: grid; grid-template-columns: minmax(180px,240px) 1fr; gap: 44px; padding: 30px 0; border-bottom: 1px solid rgba(238,241,246,.1); align-items: start; padding-top: 10px; padding-bottom: 10px">
+            <div class="las-ts-label" sc-camel-on-click="{{ t.tsToggle }}" style="font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;color:#C6A45C;letter-spacing:.02em;line-height:1.4">{{ t.label }}</div>
+            <div class="las-ts-body" style="display:flex;flex-direction:column;gap:14px">
               <sc-for list="{{ t.paras }}" as="p" hint-placeholder-count="1">
                 <p style="font-size:14.5px;line-height:1.75;color:rgba(238,241,246,.8);margin:0">{{ p }}</p>
               </sc-for>
@@ -2345,7 +2367,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;showPerformance&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Content&quot;}}">
 class Component extends DCLogic {
-  state = { page: 'home', openProject: -1, companyOpen: false, resourcesOpen: false, annPage: 1, openAnn: null, openArticle: null, mobileOpen: false, openJob: null };
+  state = { page: 'home', openProject: -1, companyOpen: false, resourcesOpen: false, annPage: 1, openAnn: null, openArticle: null, mobileOpen: false, openJob: null, openTerm: -1, distAll: false };
 
   // Reset scroll on navigation. Targets every possible scroll container and
   // forces an instant jump, so a smooth-scroll animation can't be interrupted
@@ -2770,7 +2792,7 @@ class Component extends DCLogic {
           'Otherwise, Unit Holders are required to retain their Units until the expiry of either the Initial Term or the Extended Term, as applicable. The Investment Manager and the General Partner reserve the discretion to determine the method of redemption, whether in cash or in specie.',
           'Any early redemption request prior to expiry is subject to the absolute discretion of the Investment Manager and the General Partner. If approved, the Unit Holder is liable to pay an early redemption fee of not less than five percent (5%) of the redemption amount, or such higher percentage as may be determined.'
         ], bullets: [] }
-      ],
+      ].map((t, i) => ({ ...t, tsCls: this.state.openTerm === i ? 'is-open' : '', tsToggle: () => this.setState((st) => ({ openTerm: st.openTerm === i ? -1 : i })) })),
       // Income distribution history (Fund page timeline), grouped by financial year, oldest first.
       // To add a period: copy an entry block and change period/title/lines.
       // When the year's annual report is out, add it under that year's "reports" (the PDF goes in assets/).
@@ -2805,7 +2827,9 @@ class Component extends DCLogic {
               lines: [ { k: 'Status', v: 'To be declared' }, { k: '2026 Annual Report', v: 'After year-end' } ] }
           ],
           reports: [] }
-      ],
+      ].map((y, i, arr) => ({ ...y, olderCls: (i < arr.length - 1 && !this.state.distAll) ? 'is-older' : '' })),
+      distMoreLabel: this.state.distAll ? 'Hide earlier years ↑' : 'Show earlier years ↓',
+      toggleDistYears: () => this.setState((st) => ({ distAll: !st.distAll })),
       keyMetrics: [
         { value: '90%', label: 'Deployment Ratio' },
         { value: '2 years', label: 'Average Investment Age' },
