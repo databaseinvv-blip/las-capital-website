@@ -290,6 +290,44 @@
   @keyframes lasLine{from{width:0}to{width:72px}}
   @keyframes lasTicker{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 
+
+  /* ===== Phone-only site-wide UI: menu, bottom action bar, compact footer, tap targets ===== */
+  .las-mnav{cursor:pointer;display:flex;align-items:center;min-height:48px;padding:0 2px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08);text-decoration:none}
+  .las-mnav.sub{padding-left:16px;font-size:13px;letter-spacing:.06em;text-transform:none;min-height:44px}
+  .las-mnav-group{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(198,164,92,.75);padding:18px 2px 6px}
+  .las-mnav-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .las-mnav-cta a{cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid #C6A45C;color:#C6A45C}
+  .las-mnav-cta a.ghost{border-color:rgba(238,241,246,.3);color:#EEF1F6}
+  .las-mbar{display:none}
+  .las-foot-m{display:none}
+  .las-foot-m-brand{cursor:pointer;display:flex;align-items:center;gap:12px;margin-bottom:14px;text-decoration:none}
+  .las-foot-m-brand img{width:32px;height:32px;object-fit:contain}
+  .las-foot-m-brand span{font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;letter-spacing:.18em;color:#EEF1F6}
+  .las-foot-m details{border-top:1px solid rgba(238,241,246,.1)}
+  .las-foot-m details:last-of-type{border-bottom:1px solid rgba(238,241,246,.1)}
+  .las-foot-m summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:50px;font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C6A45C}
+  .las-foot-m summary::-webkit-details-marker{display:none}
+  .las-foot-m summary::after{content:"+";font-size:20px;font-weight:400;color:rgba(238,241,246,.6)}
+  .las-foot-m details[open] summary::after{content:"−"}
+  .las-foot-m .links{display:flex;flex-direction:column;padding:0 0 12px}
+  .las-foot-m .links a{cursor:pointer;display:flex;align-items:center;min-height:42px;font-size:14px;color:rgba(238,241,246,.7);text-decoration:none;overflow-wrap:anywhere}
+  .las-foot-m .links p{font-size:13.5px;line-height:1.7;color:rgba(238,241,246,.6);margin:0 0 6px}
+  .las-foot-m-reg{font-size:11.5px;line-height:1.6;color:rgba(238,241,246,.38);margin-top:16px}
+  @media(max-width:860px){
+    .las-mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(6,16,36,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(198,164,92,.25)}
+    .las-mbar-btn{display:flex;align-items:center;justify-content:center;min-height:46px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:#C6A45C;color:#061024}
+    .las-mbar-btn.ghost{background:transparent;border:1px solid rgba(238,241,246,.3);color:#EEF1F6}
+    .las-foot{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+    /* bigger tap areas for small text links */
+    a.las-tap{min-height:44px;display:inline-flex!important;align-items:center}
+    .hx-cap a{display:inline-flex;align-items:center;min-height:44px;border-bottom:0;text-decoration:underline;text-decoration-color:rgba(198,164,92,.6);text-underline-offset:4px}
+    /* compact footer: swap the 4-column grid for tap-to-open groups */
+    .las-foot > div{padding-top:40px!important;padding-bottom:24px!important}
+    .las-foot [style*="grid-template-columns: 1.7fr 1fr 1fr 1.4fr"]{display:none!important}
+    .las-foot-m{display:block}
+    .las-foot a{display:inline-flex;align-items:center;min-height:40px}
+    .las-foot-legal{margin-top:24px!important}
+  }
   /* ===== Home hero: story carousel (pure CSS, 3 slides x 7s = 21s loop) =====
      One complete story per slide: its own visual, headline and buttons. Slides stack in one grid cell,
      so the hero is always as tall as the tallest slide. To add a slide, copy a <section class="hx-slide">
@@ -674,15 +712,20 @@
       <a class="las-portal-btn" href="https://app.myfundhubs.com/investor/las-capital" target="_blank" rel="noopener" style="cursor:pointer;border:1px solid #C6A45C;color:#C6A45C;padding:11px 24px;letter-spacing:.1em;font-size:12.5px;white-space:nowrap" style-hover="background:#C6A45C;color:#061024">LP Login</a>
     </div>
   </div>
-  <div class="las-mobile-nav" style="display:{{ mobileMenuDisplay }};background:#0A1526;border-top:1px solid rgba(198,164,92,.2);padding:6px 22px 18px">
-    <a sc-camel-on-click="{{ goHome }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">Home</a>
-    <a sc-camel-on-click="{{ goAbout }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">About Us</a>
-    <a sc-camel-on-click="{{ goFund }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">The Fund</a>
-    <a sc-camel-on-click="{{ goCareers }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">Careers</a>
-    <a sc-camel-on-click="{{ goAnnouncements }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">Announcements</a>
-    <a sc-camel-on-click="{{ goNewsroom }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">Newsroom</a>
-    <a sc-camel-on-click="{{ goForms }}" style="cursor:pointer;display:block;padding:13px 2px;color:rgba(238,241,246,.85);font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(238,241,246,.08)" style-hover="color:#C6A45C">Documents</a>
-    <a class="las-portal-btn" href="https://app.myfundhubs.com/investor/las-capital" target="_blank" rel="noopener" style="cursor:pointer;display:block;margin-top:14px;text-align:center;border:1px solid #C6A45C;color:#C6A45C;padding:13px;letter-spacing:.1em;font-size:13px;text-transform:uppercase" style-hover="background:#C6A45C;color:#061024">LP Login</a>
+  <div class="las-mobile-nav" style="display:{{ mobileMenuDisplay }};background:#0A1526;border-top:1px solid rgba(198,164,92,.2);padding:6px 22px 20px">
+    <a class="las-mnav" sc-camel-on-click="{{ goHome }}" style="color:{{ navHome }}">Home</a>
+    <a class="las-mnav" sc-camel-on-click="{{ goAbout }}" style="color:{{ navAbout }}">About Us</a>
+    <a class="las-mnav" sc-camel-on-click="{{ goFund }}" style="color:{{ navFund }}">The Fund</a>
+    <a class="las-mnav" sc-camel-on-click="{{ goCareers }}" style="color:{{ navCareers }}">Careers</a>
+    <div class="las-mnav-group">Resources</div>
+    <a class="las-mnav sub" sc-camel-on-click="{{ goAnnouncements }}" style="color:{{ navAnn }}">Announcements</a>
+    <a class="las-mnav sub" sc-camel-on-click="{{ goNewsroom }}" style="color:{{ navNews }}">Newsroom</a>
+    <a class="las-mnav sub" sc-camel-on-click="{{ goForms }}" style="color:{{ navDocs }}">Documents</a>
+    <div class="las-mnav-cta">
+      <a sc-camel-on-click="{{ goContact }}" class="ghost" style="color:{{ navContact }}">Contact Us</a>
+      <a class="las-portal-btn" href="https://app.myfundhubs.com/investor/las-capital" target="_blank" rel="noopener">LP Login</a>
+    </div>
+  </div>
   </div>
 </div>
 
@@ -792,7 +835,7 @@
         <div style="font-size:12.5px;font-weight:600;letter-spacing:.3em;color:#00338D;text-transform:uppercase;margin-bottom:22px">Who We Are</div>
         <h2 style="font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:42px;line-height:1.2;margin:0">Sector-agnostic investing, institutional discipline</h2>
         <p style="font-size:16.5px;line-height:1.75;color:rgba(16,24,40,.7);margin:26px 0 0">We combine value investing in brand leaders, growth investing in double-digit compounders, and profit-sharing financing structures — from supply chain to plantation and equipment financing. Open exclusively to Sophisticated Investors.</p>
-        <a sc-camel-on-click="{{ goAbout }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:34px;color:#00338D;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">Our Approach <span style="font-size:18px">→</span></a>
+        <a class="las-tap" sc-camel-on-click="{{ goAbout }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:34px;color:#00338D;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">Our Approach <span style="font-size:18px">→</span></a>
       </div>
       <div style="position:relative;height:460px;box-shadow:0 24px 60px rgba(16,24,40,.14)" data-reveal="">
         <div style="position:absolute;inset:0;background-image:url(&quot;assets/about-teaser.jpg&quot;);background-size:cover;background-position:center;background-repeat:no-repeat"></div>
@@ -825,7 +868,7 @@
         </div>
         <h3 style="font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:24px;margin:0;line-height:1.3">Portfolio Management</h3>
         <p style="font-size:14.5px;line-height:1.75;color:rgba(16,24,40,.65);margin:0">Discretionary management of investment portfolios across our four mandates, aligned to each investor's objectives and risk profile.</p>
-        <a sc-camel-on-click="{{ goSvcPortfolio }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;color:#00338D;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">Learn More <span style="font-size:17px">→</span></a>
+        <a class="las-tap" sc-camel-on-click="{{ goSvcPortfolio }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;color:#00338D;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">Learn More <span style="font-size:17px">→</span></a>
       </div>
       <div style="background:#FFFFFF;box-shadow:0 16px 40px rgba(16,24,40,.09);padding:48px 38px;display:flex;flex-direction:column;gap:18px;border-bottom:3px solid #C6A45C">
         <div style="position:relative;width:92px;height:92px;margin-bottom:14px">
@@ -833,7 +876,7 @@
         </div>
         <h3 style="font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:24px;margin:0;line-height:1.3">Cash Management</h3>
         <p style="font-size:14.5px;line-height:1.75;color:rgba(16,24,40,.65);margin:0">Structured solutions that keep idle capital productive while preserving liquidity and capital safety.</p>
-        <a sc-camel-on-click="{{ goSvcCash }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;color:#00338D;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">Learn More <span style="font-size:17px">→</span></a>
+        <a class="las-tap" sc-camel-on-click="{{ goSvcCash }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;color:#00338D;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">Learn More <span style="font-size:17px">→</span></a>
       </div>
       <div style="background:#FFFFFF;box-shadow:0 16px 40px rgba(16,24,40,.09);padding:48px 38px;display:flex;flex-direction:column;gap:18px;border-bottom:3px solid #C6A45C">
         <div style="position:relative;width:92px;height:92px;margin-bottom:14px">
@@ -841,7 +884,7 @@
         </div>
         <h3 style="font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:24px;margin:0;line-height:1.3">Credit Service</h3>
         <p style="font-size:14.5px;line-height:1.75;color:rgba(16,24,40,.65);margin:0">Profit-sharing financing arrangements across supply chain, equipment, plantation and machinery.</p>
-        <a sc-camel-on-click="{{ goSvcCredit }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;color:#00338D;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">Learn More <span style="font-size:17px">→</span></a>
+        <a class="las-tap" sc-camel-on-click="{{ goSvcCredit }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;color:#00338D;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">Learn More <span style="font-size:17px">→</span></a>
       </div>
     </div>
   </div>
@@ -854,7 +897,7 @@
           <div style="font-size:12.5px;font-weight:600;letter-spacing:.3em;color:#00338D;text-transform:uppercase;margin-bottom:22px">Newsroom</div>
           <h2 style="font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:42px;line-height:1.2;margin:0">In the spotlight</h2>
         </div>
-        <a sc-camel-on-click="{{ goResources }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;color:#00338D;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">All Resources <span style="font-size:18px">→</span></a>
+        <a class="las-tap" sc-camel-on-click="{{ goResources }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;color:#00338D;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">All Resources <span style="font-size:18px">→</span></a>
       </div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px" data-reveal="">
         <sc-for list="{{ newsHome }}" as="n" hint-placeholder-count="4">
@@ -894,7 +937,7 @@
         <div style="font-size:12.5px;font-weight:600;letter-spacing:.3em;color:#00338D;text-transform:uppercase;margin-bottom:22px">Join Our Team</div>
         <h2 style="font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:42px;line-height:1.2;margin:0">Come Work With Us</h2>
         <p style="font-size:16.5px;line-height:1.8;color:rgba(16,24,40,.7);margin:26px 0 0;max-width:480px">We have a performance driven culture, nurtured under our core values of integrity, teamwork and excellence. If you have what it takes to be part of our winning team, we would like to hear from you!</p>
-        <a sc-camel-on-click="{{ goCareers }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:36px;color:#00338D;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">View Job Positions <span style="font-size:18px">→</span></a>
+        <a class="las-tap" sc-camel-on-click="{{ goCareers }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:36px;color:#00338D;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase" style-hover="gap:16px;color:#C6A45C">View Job Positions <span style="font-size:18px">→</span></a>
       </div>
     </div>
   </div>
@@ -1398,11 +1441,11 @@
       <div style="display:flex;flex-direction:column;gap:1px;background:rgba(16,24,40,.12);border:1px solid rgba(16,24,40,.12);animation:lasFadeUp .8s ease .3s both">
         <div style="background:#F5F8FC;padding:36px 40px;display:flex;flex-direction:column;gap:8px">
           <div style="font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#00338D">Email</div>
-          <a href="mailto:investment@thelascapital.com" style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;color:#101828;overflow-wrap:anywhere" style-hover="color:#00338D">investment@thelascapital.com</a>
+          <a class="las-tap" href="mailto:investment@thelascapital.com" style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;color:#101828;overflow-wrap:anywhere" style-hover="color:#00338D">investment@thelascapital.com</a>
         </div>
         <div style="background:#F5F8FC;padding:36px 40px;display:flex;flex-direction:column;gap:8px">
           <div style="font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#00338D">Mobile</div>
-          <a href="tel:+601154273560" style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;color:#101828" style-hover="color:#00338D">+6011-5427 3560</a>
+          <a class="las-tap" href="tel:+601154273560" style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;color:#101828" style-hover="color:#00338D">+6011-5427 3560</a>
         </div>
         <div style="background:#F5F8FC;padding:36px 40px;display:flex;flex-direction:column;gap:8px">
           <div style="font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#00338D">Office</div>
@@ -2220,8 +2263,14 @@
 </div>
 </sc-if>
 
+<!-- ============ PHONE ACTION BAR (phones only) ============ -->
+<div class="las-mbar" style="display:{{ mbarDisplay }}">
+  <a class="las-mbar-btn ghost" sc-camel-on-click="{{ goContact }}">Contact Us</a>
+  <a class="las-mbar-btn" href="https://app.myfundhubs.com/investor/las-capital" target="_blank" rel="noopener">LP Login</a>
+</div>
+
 <!-- ============ FOOTER ============ -->
-<div style="background:#04101F;color:#EEF1F6">
+<div class="las-foot" style="background:#04101F;color:#EEF1F6">
   <div style="max-width:1240px;margin:0 auto;padding:80px 36px 44px">
 
     <div style="display:grid;grid-template-columns:1.7fr 1fr 1fr 1.4fr;gap:48px">
@@ -2232,12 +2281,12 @@
           <img src="assets/84b5f01d.png" alt="LAS Capital" style="width:36px;height:36px;object-fit:contain">
           <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:17px;letter-spacing:.18em;white-space:nowrap;color:#EEF1F6">LAS CAPITAL</span>
         </a>
-        <p style="font-size:14px;line-height:1.75;color:rgba(238,241,246,.6);margin:0 0 22px;max-width:310px">A Kuala Lumpur-based private equity fund investing across mergers &amp; acquisitions, share investment, growth funding and debt financing.</p>
+        <p class="las-foot-desc" style="font-size:14px;line-height:1.75;color:rgba(238,241,246,.6);margin:0 0 22px;max-width:310px">A Kuala Lumpur-based private equity fund investing across mergers &amp; acquisitions, share investment, growth funding and debt financing.</p>
         <div style="font-size:12px;line-height:1.7;color:rgba(238,241,246,.38)">LAS CAP PLT<br>Registration: 202304002925 (LLP0036880-LGN)</div>
       </div>
 
       <!-- firm -->
-      <div>
+      <div class="las-foot-col">
         <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C6A45C;margin-bottom:22px">Firm</div>
         <div style="display:flex;flex-direction:column;gap:14px;font-size:14px">
           <a sc-camel-on-click="{{ goAbout }}" style="cursor:pointer;color:rgba(238,241,246,.6)" style-hover="color:#C6A45C">About Us</a>
@@ -2247,7 +2296,7 @@
       </div>
 
       <!-- resources -->
-      <div>
+      <div class="las-foot-col">
         <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C6A45C;margin-bottom:22px">Resources</div>
         <div style="display:flex;flex-direction:column;gap:14px;font-size:14px">
           <a sc-camel-on-click="{{ goAnnouncements }}" style="cursor:pointer;color:rgba(238,241,246,.6)" style-hover="color:#C6A45C">Announcements</a>
@@ -2258,7 +2307,7 @@
       </div>
 
       <!-- office -->
-      <div>
+      <div class="las-foot-office">
         <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C6A45C;margin-bottom:22px">Office</div>
         <div style="font-size:14px;line-height:1.8;color:rgba(238,241,246,.6)">A-15-1 &amp; A-15-2, Tower A,<br>Northpoint Office, Mid Valley City,<br>No. 1 Medan Syed Putra Utara,<br>59200 Kuala Lumpur, Malaysia</div>
         <a href="mailto:investment@thelascapital.com" style="display:block;margin-top:18px;font-size:14px;color:rgba(238,241,246,.6);overflow-wrap:anywhere" style-hover="color:#C6A45C">investment@thelascapital.com</a>
@@ -2267,7 +2316,16 @@
 
     </div>
 
-    <p style="font-size:11.5px;line-height:1.7;color:rgba(238,241,246,.32);margin:60px 0 0;max-width:1020px">This website has been prepared for informational purposes only and does not constitute the solicitation of investments or securities. The Fund is offered exclusively to Sophisticated Investors as defined under Part 1 of Schedule 7 of the Capital Markets and Services Act 2007. Prospective investors should undertake their own due diligence and consideration at their own risk. Past performance is not indicative of future results.</p>
+    <!-- phone-only footer: tap-to-open groups (the 4-column footer above shows on larger screens) -->
+    <div class="las-foot-m">
+      <a class="las-foot-m-brand" sc-camel-on-click="{{ goHome }}"><img src="assets/84b5f01d.png" alt="LAS Capital"><span>LAS CAPITAL</span></a>
+      <details><summary>Firm</summary><div class="links"><a sc-camel-on-click="{{ goAbout }}">About Us</a><a sc-camel-on-click="{{ goFund }}">The Fund</a><a sc-camel-on-click="{{ goCareers }}">Careers</a></div></details>
+      <details><summary>Resources</summary><div class="links"><a sc-camel-on-click="{{ goAnnouncements }}">Announcements</a><a sc-camel-on-click="{{ goNewsroom }}">Newsroom</a><a sc-camel-on-click="{{ goForms }}">Documents</a><a sc-camel-on-click="{{ goContact }}">Contact</a></div></details>
+      <details><summary>Office</summary><div class="links"><p>A-15-1 &amp; A-15-2, Tower A, Northpoint Office, Mid Valley City, No. 1 Medan Syed Putra Utara, 59200 Kuala Lumpur, Malaysia</p><a href="mailto:investment@thelascapital.com">investment@thelascapital.com</a><a href="tel:+601154273560">+6011-5427 3560</a></div></details>
+      <div class="las-foot-m-reg">LAS CAP PLT · Registration: 202304002925 (LLP0036880-LGN)</div>
+    </div>
+
+    <p class="las-foot-legal" style="font-size:11.5px;line-height:1.7;color:rgba(238,241,246,.32);margin:60px 0 0;max-width:1020px">This website has been prepared for informational purposes only and does not constitute the solicitation of investments or securities. The Fund is offered exclusively to Sophisticated Investors as defined under Part 1 of Schedule 7 of the Capital Markets and Services Act 2007. Prospective investors should undertake their own due diligence and consideration at their own risk. Past performance is not indicative of future results.</p>
 
     <div style="height:1px;background:rgba(238,241,246,.12);margin:34px 0 26px"></div>
 
@@ -2572,6 +2630,15 @@ class Component extends DCLogic {
       goDisclaimer: () => this.go('disclaimer'),
       resourcesMenuDisplay: this.state.resourcesOpen ? 'block' : 'none',
       mobileMenuDisplay: this.state.mobileOpen ? 'block' : 'none',
+      mbarDisplay: this.state.mobileOpen ? 'none' : '',
+      navHome: p === 'home' ? '#C6A45C' : 'rgba(238,241,246,.85)',
+      navAbout: p === 'about' ? '#C6A45C' : 'rgba(238,241,246,.85)',
+      navFund: p === 'fund' ? '#C6A45C' : 'rgba(238,241,246,.85)',
+      navCareers: p === 'careers' ? '#C6A45C' : 'rgba(238,241,246,.85)',
+      navAnn: p === 'announcements' ? '#C6A45C' : 'rgba(238,241,246,.7)',
+      navNews: p === 'newsroom' ? '#C6A45C' : 'rgba(238,241,246,.7)',
+      navDocs: p === 'forms' ? '#C6A45C' : 'rgba(238,241,246,.7)',
+      navContact: p === 'contact' ? '#C6A45C' : 'rgba(238,241,246,.85)',
       toggleMobile: () => this.setState((s) => ({ mobileOpen: !s.mobileOpen })),
       openResources: () => this.setState({ resourcesOpen: true }),
       closeResources: () => this.setState({ resourcesOpen: false }),
