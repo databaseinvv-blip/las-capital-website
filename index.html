@@ -364,6 +364,45 @@
     .las-news-row > a[style*="aspect-ratio: 4 / 5"]{aspect-ratio:auto!important;min-height:300px}
     .las-news-row > a[style*="min-height: 280px"]{min-height:300px!important}
   }
+
+  /* ===== About Us on phones: tap-to-open bios, swipeable Investment Focus; small-label polish ===== */
+  .las-bio-more,.las-pillar-hint{display:none}
+  @media(max-width:860px){
+    div.las-bio-row{gap:0!important;padding:0!important}
+    .las-bio-head{cursor:pointer;padding:20px 0}
+    .las-bio-head > div:first-child{font-size:22px!important}
+    .las-bio-more{display:inline-flex;align-items:center;min-height:32px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#A9853B;margin-top:4px}
+    .las-bio-text{display:none;padding:0 0 22px;margin-top:-6px!important;font-size:15px!important}
+    .las-bio-row.is-open .las-bio-text{display:block}
+    .las-pillar-hint{display:block;margin:-40px 0 14px!important}
+    div.las-pillars{display:flex!important;gap:12px!important;background:transparent!important;border:0!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -22px;padding:0 22px 14px;scrollbar-width:none}
+    .las-pillars::-webkit-scrollbar{display:none}
+    .las-pillars > div{flex:0 0 78%;box-sizing:border-box;scroll-snap-align:start;scroll-margin-left:22px;border:1px solid rgba(16,24,40,.12);padding:28px 24px!important}
+    .oc-node .k{font-size:11.5px}
+    .las-dh-chip{font-size:11.5px}
+  }
+
+
+  /* ===== Org chart on phones: whole tree scaled to fit + tap-to-enlarge full-screen viewer ===== */
+  .oc-open{display:none}
+  @media(max-width:820px){
+    .oc-fit{position:relative;cursor:zoom-in;border:1px solid rgba(16,24,40,.12);background:#FFFFFF;padding:14px 10px 52px;overflow:hidden}
+    .oc-fit-in{width:1060px}
+    .oc-fit-in .oc{max-width:none;width:1060px;padding-top:0!important}
+    .oc-open{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;background:#0A1526;color:#EEF1F6;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  }
+  .ocx{position:fixed;inset:0;z-index:200;background:#FFFFFF;display:flex;flex-direction:column}
+  .ocx-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 8px 0 16px;border-bottom:1px solid rgba(16,24,40,.1);background:#0A1526;color:#EEF1F6}
+  .ocx-bar span{font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+  .ocx-close{width:44px;height:44px;border:0;background:transparent;color:#EEF1F6;font-size:22px;cursor:pointer}
+  .ocx-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 0}
+  .ocx-in{width:1060px;margin:0 auto}
+  .ocx-in .oc{max-width:none;width:1060px;padding-top:0!important}
+  .ocx-hint{padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:12.5px;color:rgba(16,24,40,.6);border-top:1px solid rgba(16,24,40,.08)}
+  .ocx-hint .land{display:none}
+  @media(orientation:landscape){ .ocx-hint .rot{display:none} .ocx-hint .land{display:inline} }
+  .ocx-scroll{display:flex}
+  .ocx-in{flex-shrink:0;margin:auto}
   /* ===== Home hero: story carousel (pure CSS, 3 slides x 7s = 21s loop) =====
      One complete story per slide: its own visual, headline and buttons. Slides stack in one grid cell,
      so the hero is always as tall as the tallest slide. To add a slide, copy a <section class="hx-slide">
@@ -548,20 +587,6 @@
   .oc-m p{margin:0;text-align:center;font-size:14px;line-height:1.45;color:rgba(16,24,40,.75)}
 
   /* phones: stack into one column */
-  @media(max-width:820px){
-    .oc-inv{gap:10px}.oc-inv .oc-node{font-size:13px;padding:8px}
-    .oc-bar::before{left:calc((100% - 20px)/6);right:calc((100% - 20px)/6)}
-    .oc-core{display:flex;flex-direction:column;align-items:stretch;gap:12px}
-    .oc-conn,.oc-spine,.oc-branch,.oc-sc-line{display:none}
-    .oc-stem{order:1;align-self:center;min-height:44px}
-    .oc-las{order:2;padding:6px 0}.oc-las img{height:110px}
-    .oc-gp{order:3;align-self:stretch}
-    .oc-sc{order:4;align-self:center;margin-top:10px}
-    .oc-im{order:5}.oc-rp{order:6}
-    .oc-down{margin-top:12px}
-    .oc-mand{grid-template-columns:1fr 1fr;gap:28px 14px;padding-top:24px}
-    .oc-mand::before,.oc-m::before,.oc-m::after{display:none}
-  }
   /* ===== Fund page: income distribution timeline ===== */
   /* Layout: sticky intro on the left, year-grouped timeline on the right */
   .las-dh{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:96px;align-items:start}
@@ -1137,7 +1162,8 @@
       <div style="font-size:12.5px;font-weight:600;letter-spacing:.3em;color:#00338D;text-transform:uppercase;margin-bottom:22px">Investment Focus</div>
       <h2 style="font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:42px;line-height:1.2;margin:0">Four ways we deploy capital</h2>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(16,24,40,.12);border:1px solid rgba(16,24,40,.12)" data-reveal="">
+    <div class="las-swipe-hint las-pillar-hint">Swipe to see all four →</div>
+    <div class="las-pillars" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(16,24,40,.12);border:1px solid rgba(16,24,40,.12)" data-reveal="">
       <sc-for list="{{ pillars }}" as="pl" hint-placeholder-count="4">
         <div style="background:#F5F8FC;padding:44px 32px;display:flex;flex-direction:column;gap:16px;transition:background .3s" style-hover="background:#FFFFFF">
           <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;color:#00338D;letter-spacing:.2em">{{ pl.num }}</div>
@@ -1156,12 +1182,13 @@
     </div>
     <div style="border-top:1px solid rgba(16,24,40,.14)">
       <sc-for list="{{ team }}" as="p" hint-placeholder-count="4">
-        <div style="display:grid;grid-template-columns:280px 1fr;gap:60px;padding:48px 0;align-items:start;border-bottom:1px solid rgba(16,24,40,.14)" data-reveal="">
-          <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="las-bio-row {{ p.bioCls }}" style="display:grid;grid-template-columns:280px 1fr;gap:60px;padding:48px 0;align-items:start;border-bottom:1px solid rgba(16,24,40,.14)" data-reveal="">
+          <div class="las-bio-head" sc-camel-on-click="{{ p.bioToggle }}" style="display:flex;flex-direction:column;gap:8px">
             <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:26px;line-height:1.25">{{ p.name }}</div>
             <div style="font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#00338D">{{ p.role }}</div>
+            <div class="las-bio-more">{{ p.bioLabel }}</div>
           </div>
-          <p style="font-size:15.5px;line-height:1.85;color:rgba(16,24,40,.72);margin:0;max-width:760px">{{ p.bio }}</p>
+          <p class="las-bio-text" style="font-size:15.5px;line-height:1.85;color:rgba(16,24,40,.72);margin:0;max-width:760px">{{ p.bio }}</p>
         </div>
       </sc-for>
     </div>
@@ -1179,6 +1206,8 @@
     <div style="max-width:1240px;margin:0 auto;padding:0 36px">
       <div data-reveal="">
         <!-- Coded org chart. Edit names here; styles are under "About Us: organisation chart" in the <style> block. -->
+        <div class="oc-fit" role="button" tabindex="0" aria-label="Enlarge organisation chart">
+          <div class="oc-fit-in">
         <div class="oc" style="padding-top:24px">
           <div class="oc-inv"><div class="oc-node">Investor A</div><div class="oc-node">Investor B</div><div class="oc-node">Investor C</div></div>
           <div class="oc-bar"></div>
@@ -1215,6 +1244,9 @@
             <div class="oc-m"><div class="oc-node">Share Investment</div><i></i><p>Public Listed<br>Companies</p></div>
             <div class="oc-m"><div class="oc-node">Debt Financing</div><i></i><p>Listed &amp; Non-listed<br>Companies</p></div>
           </div>
+        </div>
+          </div>
+          <span class="oc-open">&#10530; Tap to enlarge</span>
         </div>
       </div>
     </div>
@@ -2384,7 +2416,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;showPerformance&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Content&quot;}}">
 class Component extends DCLogic {
-  state = { page: 'home', openProject: -1, companyOpen: false, resourcesOpen: false, annPage: 1, openAnn: null, openArticle: null, mobileOpen: false, openJob: null, openTerm: -1, distAll: false };
+  state = { page: 'home', openProject: -1, companyOpen: false, resourcesOpen: false, annPage: 1, openAnn: null, openArticle: null, mobileOpen: false, openJob: null, openTerm: -1, distAll: false, openBio: -1 };
 
   // Reset scroll on navigation. Targets every possible scroll container and
   // forces an instant jump, so a smooth-scroll animation can't be interrupted
@@ -2908,7 +2940,7 @@ class Component extends DCLogic {
         { slotId: 'photo-leong', name: 'Leong Hon Ning', role: 'Partner', bio: 'Seasoned banking and corporate leader, currently CEO of Blue Mount Management Sdn. Bhd. with full P&L accountability across strategy, risk and financial planning. Formerly CEO of Olympex Sdn. Bhd. (a subsidiary of Industronics Berhad), with deep corporate and retail banking expertise from HSBC, UOB and Maybank spanning credit assessment, fundraising and M&A.' },
         { slotId: 'photo-lew', name: 'Lew Choon Meng', role: 'Legal Counsel', bio: 'Corporate and capital markets lawyer specialising in equity capital markets, M&A and corporate transactions. Admitted as an Advocate and Solicitor of the High Court of Malaya, he has advised on IPOs on Bursa Malaysia, HKEX and SGX, with cross-border experience spanning mainland China, Hong Kong, Taiwan, Japan, Singapore and Indonesia.' },
         { slotId: 'photo-khalili', name: 'Khalili Bin Buyong', role: 'Investment Manager', bio: 'Regulatory and risk management specialist with over three decades in the Malaysian financial landscape, including 25 years at Bank Negara Malaysia in bank supervision and risk-based internal auditing. Instrumental in establishing the supervision framework for Suruhanjaya Koperasi Malaysia; former Chief Risk Officer at Co-op Bank Pertama, where he built the risk function from the ground up.' }
-      ]
+      ].map((m, i) => ({ ...m, bioCls: this.state.openBio === i ? 'is-open' : '', bioLabel: this.state.openBio === i ? 'Hide bio −' : 'Read bio +', bioToggle: () => this.setState((st) => ({ openBio: st.openBio === i ? -1 : i })) }))
     };
   }
 }
@@ -2934,6 +2966,77 @@ class Component extends DCLogic {
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   setInterval(update, 500); // also catches page switches inside the site
+})();
+</script>
+<script>
+/* Org chart on phones: scale the full tree to fit, and open it full screen on tap. */
+(function () {
+  var W = 1060;
+  function fit() {
+    var boxes = document.querySelectorAll('.oc-fit');
+    for (var i = 0; i < boxes.length; i++) {
+      var inner = boxes[i].querySelector('.oc-fit-in');
+      if (!inner) continue;
+      if (window.innerWidth <= 820) {
+        var avail = boxes[i].clientWidth - 20;
+        inner.style.zoom = Math.min(1, avail / W);
+      } else {
+        inner.style.zoom = '';
+      }
+    }
+    var open = document.querySelector('.ocx-in');
+    if (open) {
+      var sc = document.querySelector('.ocx-scroll');
+      var H = +open.getAttribute('data-h') || 650;
+      var portrait = window.innerHeight > window.innerWidth;
+      var z;
+      if (portrait) {
+        /* tall screen: fill the height and let people swipe sideways */
+        z = Math.min(0.72, (sc.clientHeight - 36) / H);
+      } else {
+        /* sideways: the whole chart across the screen */
+        z = Math.min(1.2, (window.innerWidth - 24) / W);
+      }
+      if (String(open.style.zoom) !== String(z)) {
+        open.style.zoom = z;
+        sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+      }
+    }
+  }
+  function close() {
+    var o = document.querySelector('.ocx');
+    if (o) o.remove();
+    document.documentElement.style.overflow = '';
+  }
+  function openViewer(src) {
+    if (window.innerWidth > 820) return;
+    close();
+    var o = document.createElement('div');
+    o.className = 'ocx';
+    o.setAttribute('role', 'dialog');
+    o.setAttribute('aria-label', 'Organisation chart');
+    o.innerHTML = '<div class="ocx-bar"><span>Organisation chart</span><button type="button" class="ocx-close" aria-label="Close">✕</button></div>' +
+      '<div class="ocx-scroll"><div class="ocx-in"></div></div>' +
+      '<div class="ocx-hint"><span class="rot">Swipe to look around · rotate your phone for the full view</span><span class="land">Pinch to zoom</span></div>';
+    var holder = o.querySelector('.ocx-in');
+    holder.appendChild(src.cloneNode(true));
+    document.body.appendChild(o);
+    holder.setAttribute('data-h', holder.offsetHeight);
+    document.documentElement.style.overflow = 'hidden';
+    fit();
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.ocx-close')) { close(); return; }
+    var box = e.target.closest('.oc-fit');
+    if (box) { var chart = box.querySelector('.oc'); if (chart) openViewer(chart); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('oc-fit')) { e.preventDefault(); var c = e.target.querySelector('.oc'); if (c) openViewer(c); }
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 250); });
+  setInterval(fit, 700); /* also catches page switches inside the site */
 })();
 </script>
 </body></html>
